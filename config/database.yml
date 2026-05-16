@@ -1,0 +1,43 @@
+# PostgreSQL. Versions 9.3 and up are supported.
+#
+# Install the pg driver:
+#   gem install pg
+#
+# Configure connection via environment variables or the defaults below.
+#
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: <%= ENV.fetch("POSTGRES_USER") { "postgres" } %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD") { "" } %>
+  host: <%= ENV.fetch("DB_HOST") { "localhost" } %>
+  port: <%= ENV.fetch("DB_PORT") { 5432 } %>
+
+development:
+  <<: *default
+  database: circlepos_backend_challenge_development
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  database: circlepos_backend_challenge_test
+
+production:
+  primary:
+    <<: *default
+    database: circlepos_backend_challenge_production
+  cache:
+    <<: *default
+    database: circlepos_backend_challenge_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: circlepos_backend_challenge_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: circlepos_backend_challenge_production_cable
+    migrations_paths: db/cable_migrate
